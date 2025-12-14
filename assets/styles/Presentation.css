@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=Chau+Philomene+One:ital@0;1&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+
+main {
+
+}
+
+main h1 {
+    text-transform: uppercase;
+    font-family: "Chau Philomene One", sans-serif;
+    color: var(--color-primary-gold);
+    text-align: center;
+    padding-block: 2rem;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+main .flex-row {
+    margin-block: 2rem;
+    display: flex;
+    @media screen and (max-width: 768px) {
+        flex-wrap: wrap;
+    }
+    gap: 1.5rem;
+    align-items: center;
+}
+
+main img:last-child {
+    align-self: center;
+}

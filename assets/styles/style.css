@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+
+@import "reset.css";
+@import "Navbar.css";
+@import "Footer.css";
+
+@font-face { font-family: 'The Seasons';  src: url("../fonts/The Seasons Font/Fontspring-DEMO-theseasons-bd.otf");  }
+
+
+:root {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 18px;
+    @media screen and (max-width: 1024px) {
+        font-size: 16px;
+    }
+    @media screen and (max-width: 768px) {
+        font-size: 14px;
+    }
+
+    --color-neutral-100: #FFFFFF;
+    --color-neutral-900: #000000;
+
+    --color-primary-gold: #ffbd59;
+    --color-primary-red: #ff3131;
+    --color-primary-green:  #1e7f3b;
+
+    --color-primary-pink: #ff66c4;
+    --color-primary-blue:   #001f4d;
+    --color-primary-orange: #c2410c;
+
+
+    --color-gradiant-1: linear-gradient(90deg, #fff7ad, #ffa9f9);
+    --color-gradiant-2: linear-gradient(90deg, #5de0e6, #004aad);
+    --color-gradiant-3: linear-gradient(90deg, #ff3131, #ff914d);
+    --color-gradiant-4: linear-gradient(90deg, rgba(0, 0, 0, 0.5), #ffffff);
+    --color-gradiant-5: linear-gradient(90deg, #0097b2, #7ed957);
+}
+
+body {
+    min-height: 100vh;
+    padding-block: 2rem;
+    font-size: 1em;
+    transition: all 300ms ease-out;
+}
+
+header,
+main,
+footer {
+    max-width: 1440px; margin: auto;
+    padding-inline: 3rem;
+    @media screen and (max-width: 1024px) {
+        padding-inline: 2rem;
+    }
+    @media screen and (max-width: 768px) {
+        padding-inline: 1rem;
+    }
+}
+
+h1 {
+    font-family: "The Seasons", sans-serif;
+}
+
+.link-active {
+    font-weight: bolder;
+}
+body.theme-1 header a.link-active {color: var(--color-primary-pink);}
+body.theme-2 header a.link-active {color: var(--color-primary-blue);}
+body.theme-3 header a.link-active {color: var(--color-primary-orange);}
+body.theme-4 header a.link-active {color: var(--color-neutral-900);}
+body.theme-5 header a.link-active {color: var(--color-primary-green);}
+
+.logo {
+    font-size: 2em;
+    font-family: "The Seasons", sans-serif;
+    font-weight: 900;
+}
+.hidden {
+    display: none;
+}
+
+.theme-1 {background: var(--color-gradiant-1); color: var(--color-neutral-900);}
+.theme-2 {background: var(--color-gradiant-2); color: var(--color-neutral-100);}
+.theme-3 {background: var(--color-gradiant-3); color: var(--color-neutral-100);}
+.theme-4 {background: var(--color-gradiant-4); color: var(--color-neutral-900);}
+.theme-5 {background: var(--color-gradiant-5); color: var(--color-neutral-100);}

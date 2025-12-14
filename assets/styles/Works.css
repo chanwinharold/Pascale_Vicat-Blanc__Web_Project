@@ -1,0 +1,79 @@
+
+main {
+    margin-bottom: 2rem;
+}
+main h1 {
+    font-size: 3em;
+    line-height: 1.5ch;
+    text-align: center;
+    padding-block: 2rem;
+    & + p {text-align: justify; margin-bottom: 2rem;}
+}
+main ul {
+    list-style: none;
+    padding: 0; margin: 0;
+}
+
+.works-container {
+    p {display: none;}
+    background: url(../images/library.jpg) center no-repeat;
+    background-size: cover;
+    border-radius: 2rem;
+    padding-block: 4rem;
+}
+
+.works-container ul {
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    grid-template-rows: repeat(4, max-content);
+    gap: 1.5rem;
+    justify-content: center;
+}
+.works-container li:not(.box-glimpse) {
+    transition: transform 600ms ease-out;
+    &:is(:hover):not(:active) {transform: scale(1.25);}
+}
+
+.box-one {
+    grid-row: 1/3;
+    grid-column: 2/3;
+}
+.box-two {
+    grid-row: 2/4;
+    grid-column: 1/2;
+}
+.box-three {
+    grid-row: 2/4;
+    grid-column: 3/4;
+}
+.box-four {
+    grid-row: 3/5;
+    grid-column: 2/3;
+}
+
+.bg-blur {
+    position: fixed; inset: 0; z-index: 50;
+    background-color: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(2px);
+}
+
+.box-glimpse {
+    position: fixed;
+    z-index: 50;
+    top: 50px; bottom: 20px;
+    left: 10px; right: 10px;
+    overflow-y: auto;
+    p {
+        display: unset;
+        color: white !important;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .works-container ul {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+}

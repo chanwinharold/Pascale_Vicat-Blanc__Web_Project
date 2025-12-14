@@ -1,0 +1,121 @@
+main {
+    padding-bottom: 3rem;
+}
+
+main h1 {
+    font-size: 3em;
+    line-height: 1.5ch;
+    text-align: center;
+    padding-block: 2rem;
+    text-decoration: underline;
+}
+
+fieldset {
+    appearance: unset;
+    border: none;
+
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+legend {
+    text-align: center;
+    font-weight: 800;
+    margin-bottom: 2rem;
+}
+
+form div {
+    max-width: 1024px; margin: auto;
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    @media screen and (min-width: 1024px) {
+        display: grid;
+        grid-template-areas:
+            "a b"
+            "c d"
+    ;
+        place-content: center;
+    }
+}
+
+form div label {
+    width: min(100%, 300px); min-height: 60px;
+    @media screen and (min-width: 1024px) {
+        width: 400px; min-height: 60px;
+    }
+    display: flex;
+    justify-content: center; align-items: center;
+    cursor: pointer;
+    color: white;
+    font-weight: 800;
+    border-radius: 0.75rem;
+    text-align: center;
+    font-size: 0.75em;
+    padding: 0.5rem;
+
+    &:is(:hover) {opacity: 0.5;}
+    &:has(input:checked) {opacity: 0.5;}
+
+    input {display: none;}
+}
+body.theme-1 form div label {background: var(--color-primary-pink);}
+body.theme-2 form div label {background: var(--color-primary-blue);}
+body.theme-3 form div label {background: var(--color-primary-orange);}
+body.theme-4 form div label {background: var(--color-neutral-900);}
+body.theme-5 form div label {background: #0097b2; border: 1px white solid;}
+
+form button[type="submit"] {
+    width: 250px; height: 40px;
+    cursor: pointer;
+    padding-inline: 2rem;
+    align-self: center;
+    background-color: white;
+    opacity: 0.9;
+    transition: opacity 300ms ease-out ;
+    border-radius: 0.75rem;
+    border: none;
+    font-weight: bold;
+    &:hover {opacity: 1;}
+}
+
+.score-container {
+    margin-top: 3rem;
+
+    display: flex; flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+
+    p {
+        text-transform: uppercase;
+        font-size: 1.5rem;
+        font-weight: 600;
+    }
+    button {
+        background-color: unset;
+        border: none;
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+        font-size: 1.25rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
+}
+
+.hidden {
+    display: none;
+}
+
+#confetti-canvas {
+    position: fixed;
+    z-index: 999;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+}

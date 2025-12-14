@@ -1,0 +1,100 @@
+@import "style.css";
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    min-height: 50px;
+    margin-bottom: 2rem;
+}
+
+header .menu-container {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+header ul,
+header menu {
+    list-style: none;
+    padding: 0; margin: 0;
+
+    display: flex; gap: 1.5rem;
+    align-items: center;
+}
+
+header a {
+    text-decoration: none;
+    color: unset;
+    transition: all 300ms ease-out;
+    &:hover {
+        font-weight: bolder;
+    }
+}
+body.theme-1 header a:hover {color: var(--color-primary-pink);}
+body.theme-2 header a:hover {color: var(--color-primary-blue);}
+body.theme-3 header a:hover {color: var(--color-primary-orange);}
+body.theme-4 header a:hover {color: var(--color-neutral-900);}
+body.theme-5 header a:hover {color: var(--color-primary-green);}
+
+header .theme {
+    display: inline-block;
+    width: 30px; height: 30px;
+    border-radius: 100%;
+    border: 2px white solid;
+    cursor: pointer;
+}
+header .menu-right {
+    display: flex;
+    gap: 1rem;
+    position: relative;
+}
+header .menu-hamburger {display: none; z-index: 30;}
+
+@media screen and (max-width: 500px) {
+    header nav {
+        min-width: 100%;
+        position: fixed;
+        top: 0; bottom: 0; left: 0;
+        z-index: 10;
+        padding: 0.5rem;
+        background-color: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(5px);
+
+        /*  to make disappear the navbar smoothly for mobile device */
+        margin-left: -100%;
+        transition: all ease 500ms;
+    }
+    header .menu-hamburger {display: unset;}
+}
+.on-screen {
+    /*  to make appear the navbar smoothly for mobile device */
+    @media (max-width: 500px) {
+        menu {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        color: var(--color-neutral-100) !important;
+        transition: all ease 500ms;
+        margin-left: 0;
+    }
+}
+
+.theme-modal {
+    display: flex; gap: 1rem;
+    flex-direction: column;
+    position: absolute; top: 50px; left: -12px;
+    background-color: var(--color-neutral-100);
+    padding-inline: 0.75rem; padding-block: 1.5rem;
+    border-radius: 2rem;
+}

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=7">
+    <meta name="description" content="Quiz">
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="icon" href="../assets/icons/icon-cloud.svg" type="image/svg">
+    <link rel="stylesheet" href="../assets/styles/style.css">
+    <link rel="stylesheet" href="../assets/styles/Quiz.css">
+    <script src="../assets/scripts/main.js" defer></script>
+    <script src="../assets/scripts/quiz.js" defer></script>
+
+    <title>Quiz | Pascale Vicat-Blanc</title>
+</head>
+<body class="">
+<header class="navbar">
+    <span class="logo"><a href="../index.html">PVC</a></span>
+    <div class="menu-container">
+        <nav>
+            <menu>
+                <li><a href="accueil.html">À propos</a></li>
+                <li><a href="biographie.html">Biographie</a></li>
+                <li><a href="oeuvres.html">Œuvres</a></li>
+                <li><a class="link-active" href="quiz.html">Quiz</a></li>
+            </menu>
+        </nav>
+        <div class="menu-right">
+            <span id="btn-theme" class="theme"></span>
+            <menu class="theme-modal hidden">
+                <li class="theme theme-1"></li>
+                <li class="theme theme-2"></li>
+                <li class="theme theme-3"></li>
+                <li class="theme theme-4"></li>
+                <li class="theme theme-5"></li>
+            </menu>
+            <svg class="menu-hamburger" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="#ffffff" d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+        </div>
+    </div>
+</header>
+<main>
+    <h1>Quiz</h1>
+
+    <form id="quiz-form">
+        <fieldset>
+            <legend class="area-question">
+                Question 1 : Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                Sed risus massa, ullamcorper sit amet scelerisque non,
+                dapibus at velit. Nam sed purus non est viverra facilisis
+                non laoreet diam. Etiam in vulputate erat. Vivamus ac ?
+            </legend>
+            <div>
+                <label style="grid-area: a;"><span id="a" class="answer"></span>
+                    <input type="radio" name="response" id="response-A">
+                </label>
+                <label style="grid-area: b;"><span id="b" class="answer"></span>
+                    <input type="radio" name="response" id="response-B">
+                </label>
+                <label style="grid-area: c;"><span id="c" class="answer"></span>
+                    <input type="radio" name="response" id="response-C">
+                </label>
+                <label style="grid-area: d;"><span id="d" class="answer"></span>
+                    <input type="radio" name="response" id="response-D">
+                </label>
+            </div>
+            <button id="btn-submit" type="submit">Valider</button>
+        </fieldset>
+    </form>
+
+    <div class="score-container">
+        <p id="areaScore"></p>
+        <button id="btn-reset" type="button">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="#000000" d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89l.07.14L9 12H6a7 7 0 0 1 7-7a7 7 0 0 1 7 7a7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9a9 9 0 0 0-9-9"/></svg>
+            <span>Recommencer</span>
+        </button>
+    </div>
+
+    <canvas id="confetti-canvas"></canvas>
+</main>
+<footer>
+    <span class="logo"><a href="../index.html">PVC</a></span>
+    <nav>
+        <span>Navigation</span>
+        <ul>
+            <li><a href="./accueil.html">À propos</a></li>
+            <li><a href="./biographie.html">Biographie</a></li>
+            <li><a href="./oeuvres.html">Œuvres</a></li>
+            <li><a href="./quiz.html">Quiz</a></li>
+        </ul>
+    </nav>
+    <nav>
+        <span>Autres liens</span>
+        <ul>
+            <li><a href="https://fr.wikipedia.org/wiki/Pascale_Vicat-Blanc" target="_blank">Wikipedia</a></li>
+            <li><a href="https://youtu.be/ykSs4gVF-ko?si=QBZwWT1Jx37s_t4N" target="_blank">Youtube</a></li>
+            <li><a href="https://hautsdefrance.ccibusiness.fr/profile/20331" target="_blank">CCI Hauts-de-France</a></li>
+        </ul>
+    </nav>
+    <span>Réalisé avec ❤️ par <a href="https://github.com/chanwinharold" target="_blank">chanwinharold</a></span>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+<script type="text/javascript">
+    const canvas = document.querySelector('#confetti-canvas');
+    function onButtonClick() {
+        var myConfetti = confetti.create(canvas, {
+            resize: true,
+            useWorker: true
+        });
+        myConfetti({
+            particleCount: 100,
+            spread: 160
+        });
+    }
+</script>
+</body>
+</html>
